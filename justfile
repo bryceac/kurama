@@ -4,8 +4,8 @@ BINDIR = PREFIX+"/bin"
 build:
 	cargo build --release
 install:
-    install "target/release/kurama" "$(bindir)/kurama"
+    install "target/release/kurama" "{{BINDIR}}/kurama"
 uninstall:
-	rm "$(bindir)/kurama"
+	rm "{{BINDIR}/kurama"
 clean:
 	rm -rf target
