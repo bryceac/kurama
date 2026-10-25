@@ -1,5 +1,5 @@
 PREFIX := "/usr/local"
-BINDIR = PREFIX+"/bin"
+BINDIR := PREFIX+"/bin"
 
 build:
 	cargo build --release
