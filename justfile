@@ -6,6 +6,6 @@ build:
 install:
     install "target/release/kurama" "{{BINDIR}}/kurama"
 uninstall:
-	rm "{{BINDIR}/kurama"
+	rm "{{BINDIR}}/kurama"
 clean:
 	rm -rf target
