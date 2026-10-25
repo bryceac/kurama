@@ -1,17 +1,11 @@
-prefix ?= /usr/local
-bindir = $(prefix)/bin
-SYS := $(shell $(CC) -dumpmachine)
+PREFIX := "/usr/local"
+BINDIR = PREFIX+"/bin"
 
 build:
 	cargo build --release
-install: build
-ifneq (, $(findstring darwin, $(SYS)))
-	install "target/release/kurama" "$(bindir)/kurama"
-else
-	install -D "target/release/kurama" "$(bindir)/kurama"
-endif
+install:
+    install "target/release/kurama" "$(bindir)/kurama"
 uninstall:
-	rm -rf "$(bindir)/kurama"
+	rm "$(bindir)/kurama"
 clean:
 	rm -rf target
-.PHONY: build install uninstall clean
