@@ -25,6 +25,12 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
+<dt style="font-weight:bold">0.4.2</dt>
+<dd>
+<p>Minor change</p>
+<p>Add way to get site URL into content easily, so images can load in feeds.</p>
+<p>Released Nov. 30, 2026</p>
+</dd>
 <dt style="font-weight:bold">0.4.1</dt>
 <dd>
 <p>Minor change</p>
