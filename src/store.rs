@@ -352,7 +352,7 @@ impl Store {
             }
         }
 
-        // retriev posts
+        // retrieve posts
         for post in self.posts() {
             if let Ok(permalink) = permalink_for_post(&post, config).parse::<Uri>() {
                 let map_link = if permalink.scheme().is_none() {
