@@ -548,7 +548,7 @@ fn post_to_item(post: &Page, config: &Configuration) -> Item {
     .build().unwrap();
 
     let content = Content::builder()
-    .set_html(&post.content_html())
+    .set_html(&post.content_html(config))
     .build().unwrap();
 
 
