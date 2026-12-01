@@ -272,7 +272,7 @@ impl Store {
         }
     }
 
-    pub fn geberate_tag_feeds(&self, config: &Configuration, p: &str) {
+    pub fn generate_tag_feeds(&self, config: &Configuration, p: &str) {
         for tag in self.tags() {
             println!("attempting to create feed for tag '{}'", tag);
             self.generate_feed(config, &tag.name, p);
