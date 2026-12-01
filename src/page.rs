@@ -32,8 +32,8 @@ impl Page {
         }
     }
 
-    pub fn content_html(&self) -> String {
-        let parser = Parser::new(&self.content);
+    pub fn content_html(&self, config: &Configuration) -> String {
+        let parser = Parser::new(&self.content.replace("{{site}}", &config.url.to_string()));
 
         let mut html_output = String::new();
         html::push_html(&mut html_output, parser);
@@ -48,7 +48,7 @@ impl Page {
         context.insert("site", &config);
         context.insert("feed_url", feed);
         context.insert("page", &self);
-        context.insert("content", &self.content_html());
+        context.insert("content", &self.content_html(config));
         context.insert("output_file", &output_url);
 
         match self.metadata.date {
