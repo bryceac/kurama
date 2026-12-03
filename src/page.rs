@@ -1,7 +1,5 @@
 use serde::{ Deserialize, Serialize };
-use std::{fs::File, 
-    io::{ self, Read },
-sync::LazyLock };
+use std::{collections::HashMap, fs::File, io::{ self, Read }, sync::LazyLock };
 use crate::{ Configuration,  
     Metadata };
 use yaml_front_matter::YamlFrontMatter;
@@ -34,6 +32,10 @@ impl Page {
 
     pub fn content_html(&self, config: &Configuration) -> String {
         let mut content = self.content.replace("{{site}}", &config.url.to_string());
+
+        if let Ok(legend) = legend("interwiki.conf") {
+            content = interwiki::parse(&content, &legend);
+        }
 
         let parser = Parser::new(&content);
 
@@ -80,4 +82,24 @@ fn file_contents_from(f: &str) -> Result<String, io::Error> {
     File::open(f)?.read_to_string(&mut file_content)?;
 
     Ok(file_content)
+}
+
+fn legend(f: &str) -> Result<HashMap<String, String>, io::Error> {
+    let content = file_contents_from(f)?;
+    let mut legend = HashMap::new();
+    let lines: Vec<String> = content.lines()
+    .map(|l| l.to_owned())
+    .collect();
+
+    let values: Vec<Vec<String>> = lines.iter()
+    .map(|line| line.split("|")
+    .map(|p| p.to_owned())
+    .collect::<Vec<String>>())
+    .collect();
+
+    for value in values {
+        legend.insert(value[0].clone(), value[1].clone());
+    }
+
+    Ok(legend)
 }
