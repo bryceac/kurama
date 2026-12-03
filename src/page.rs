@@ -33,9 +33,9 @@ impl Page {
     }
 
     pub fn content_html(&self, config: &Configuration) -> String {
-        let original = self.content.replace("{{site}}", &config.url.to_string());
+        let mut content = self.content.replace("{{site}}", &config.url.to_string());
 
-        let parser = Parser::new(&original);
+        let parser = Parser::new(&content);
 
         let mut html_output = String::new();
         html::push_html(&mut html_output, parser);
