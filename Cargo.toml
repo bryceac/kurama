@@ -1,11 +1,11 @@
 [package]
 name = "kurama"
-version = "0.4.2"
+version = "0.5.0"
 authors = ["Bryce Campbell <tonyhawk2100@gmail.com>"]
 edition = "2024"
 license = "MIT"
 description = "Static site generator that uses the Tera template enginge."
-homepage = "https://github.com/bryceac/kurama"
+homepage = "https://kurama.cc"
 readme = "README.mediawiki"
 repository = "https://github.com/bryceac/kurama"
 keywords = ["kurama", "static", "site", "generator"]
