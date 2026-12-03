@@ -33,6 +33,7 @@ http = "1.5.0"
 serde_json = "1.0.151"
 rslug = "0.3.0"
 tera-contrib = { version = "0.2.0", features = ["date"] }
+interwiki = "0.1.0"
 
 [package.metadata.deb]
 license-file = ["LICENSE", "4"]
