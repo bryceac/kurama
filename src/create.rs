@@ -1,5 +1,6 @@
 use clap::Parser;
-use std::{ fs::create_dir_all, path::Path };
+use futures::io;
+use std::{ collections::HashMap, fs::{File, create_dir_all}, path::Path, io::Write };
 use crate::Configuration;
 use url_path::UrlPath;
 
@@ -54,6 +55,10 @@ impl Create {
         if let Err(error) = create_config(&self.path) {
             println!("{}", error)
         }
+
+        if let Err(error) = create_interwiki_map(&site_path.join("interwiki.conf")) {
+            println!("{}", error)
+        }
     }
 }
 
@@ -65,5 +70,24 @@ fn create_config(path: &str) -> Result<(), String> {
     match config.save(site_path.join("config.json").to_str().unwrap()) {
         Ok(()) => Ok(()),
         Err(error) => Err(format!("{}", error))
+    }
+}
+
+fn create_interwiki_map(path: &Path) -> Result<(), io::Error> {
+    let mut prefixes: HashMap<String, String> = HashMap::new();
+    prefixes.insert("w".to_owned(), "https://{lang}.wikipedia.org/{query}".to_owned());
+    prefixes.insert("amzn".to_owned(), "https://amazon.com/dp/{query}".to_owned());
+    prefixes.insert("yt".to_owned(), "https://youtube.com/watch?v={query}".to_owned());
+
+    let prefix_string = prefixes.iter()
+    .map(|(key, value)| format!("{}|{}", key, value))
+    .collect::<Vec<String>>()
+    .join("\r\n");
+
+    let mut output = File::create(path)?;
+
+    match write!(output, "{}", prefix_string) {
+        Ok(_) => Ok(()),
+        Err(error) => Err(error)
     }
 }
