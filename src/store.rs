@@ -221,36 +221,32 @@ impl Store {
         } else {
             Paginator::from(&self.posts(), config.items_per_page)
         };
-
-        let mut feed_builder = Feed::builder();
-        feed_builder.set_version(&FeedVersion::JSONFeed1_1);
-        if let Some(tag) = tag.clone() {
-            if !config.blog_path.is_empty() {
-                feed_builder.set_home_page(&format!("{}/{}/tags/{}", config.url.clone(), config.blog_path, tag.slug()));
-            } else {
-                feed_builder.set_home_page(&format!("{}/tags/{}", config.url.clone(), tag.slug()));
-            }
-        } else {
-            feed_builder.set_home_page(&format!("{}", config.url.clone()));
-        }
         
         let output_dir = Path::new(p);
 
         for page in 1..=paginator.page_count() {
             println!("attempting to create page {} of the {}-page feed.", page, paginator.page_count());
-            let url = feed_url(config, &order_dir, page);
-            let next_url = if page == paginator.page_count() {
-                None
+
+            let mut feed_builder = Feed::builder();
+            feed_builder.set_version(&FeedVersion::JSONFeed1_1);
+            if let Some(tag) = tag.clone() {
+                if !config.blog_path.is_empty() {
+                    feed_builder.set_home_page(&format!("{}/{}/tags/{}", config.url.clone(), config.blog_path, tag.slug()));
+                } else {
+                    feed_builder.set_home_page(&format!("{}/tags/{}", config.url.clone(), tag.slug()));
+                }
             } else {
-                Some(feed_url(config, &order_dir, page+1))
-            };
+                feed_builder.set_home_page(&format!("{}", config.url.clone()));
+            }
+            
+            let url = feed_url(config, &order_dir, page);
             
             feed_builder.set_title(&feed_title(config, &tag_name, page));
             
             feed_builder.set_url(&url);
 
-            if let Some(next_url) = next_url {
-                feed_builder.set_next_url(&next_url);
+            if page < paginator.page_count()  {
+                feed_builder.set_next_url(&feed_url(config, &order_dir, page+1));
             }
 
             for post in paginator.page(page) {
