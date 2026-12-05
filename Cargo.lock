@@ -741,9 +741,9 @@ dependencies = [
 
 [[package]]
 name = "interwiki"
-version = "0.1.4"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a223744f2f2971c68be8daaae428f6f792651d453aa1be0d40404cf77b9a96e"
+checksum = "598b7872be4f322447e35fb07998d534dc2c00b419236d971a9d9521f692cbd6"
 dependencies = [
  "regex",
 ]
