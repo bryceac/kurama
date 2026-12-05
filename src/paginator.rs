@@ -48,8 +48,12 @@ impl Paginator {
             } else {
                 start_index+incrementer
             };
-    
-            self.posts[start_index..=end_index].to_vec()
+            
+            if end_index != start_index {
+                self.posts[start_index..=end_index].to_vec()
+            } else {
+                vec![self.posts[start_index].clone()]
+            }
         } else {
             self.posts.clone()
         } 
