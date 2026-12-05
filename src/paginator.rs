@@ -20,7 +20,14 @@ impl Paginator {
 
     pub fn page_count(&self) -> usize {
         if self.total_items() >= self.items_per_page && self.items_per_page > 0 {
-            self.total_items()/self.items_per_page
+           let quotient = self.total_items()/self.items_per_page;
+           let remainder = self.total_items()%self.items_per_page;
+
+           if remainder > 0 {
+                quotient+1
+           } else {
+                quotient
+           }
         } else {
             1
         }
