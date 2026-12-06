@@ -1,6 +1,6 @@
 =kurama=
 
-'''Version:''' 0.5.2
+'''Version:''' 0.6
 
 '''Description:''' Simple Static site generator written in Rust
 
