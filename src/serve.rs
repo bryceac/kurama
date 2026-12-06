@@ -1,5 +1,5 @@
 use clap::Parser;
-use std::{fs, path::Path, println};
+use std::{fs, path::Path, println, sync::Arc};
 
 use crate::{generate::Generate, clean::Clean};
 
@@ -34,7 +34,7 @@ impl Serve {
                 }
     
                 let (_clean, _server) = future::join(warp::serve(site)
-                .run(([0, 0, 0, 0], 8080)), refresh_output_folder()).await;
+                .run(([0, 0, 0, 0], 8080)), refresh_output_folder(real_path.as_path().to_str().unwrap())).await;
             },
             Err(error) => println!("{}", error)
         }
@@ -42,14 +42,16 @@ impl Serve {
     
 }
 
-async fn refresh_output_folder() {
-    let refresh_output = tokio::task::spawn(async {
+async fn refresh_output_folder(s: &str) {
+    let data = Arc::new(s.to_owned());
+    
+    let refresh_output = tokio::task::spawn(async move {
         let mut interval = time::interval(Duration::from_secs(10));
 
         loop {
             interval.tick().await;
-            Clean::default().run().await;
-            Generate::default().run().await;
+            Clean::from(&data).run().await;
+            Generate::from(&data).run().await;
         }
     });
 
