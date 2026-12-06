@@ -25,7 +25,7 @@ static TEMPLATES: LazyLock<Tera> = LazyLock::new(|| {
 });
 
 #[derive(Default, Parser)]
-#[clap(version = "0.2.2", about = "build the website", long_about = None)]
+#[clap(version = "0.3", about = "build the website", long_about = None)]
 pub struct Generate {
     #[clap(default_value = ".")]
     let site_path: String
