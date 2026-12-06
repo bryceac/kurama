@@ -1,5 +1,5 @@
 use clap::Parser;
-use std::path::Path;
+use std::{error, fs, path::Path, println};
 
 use crate::{generate::Generate, clean::Clean};
 
@@ -11,25 +11,33 @@ use local_ip_address::local_ip;
 
 #[derive(Default, Parser)]
 #[clap(version = "0.1.1", about = "start dev server", long_about = None)]
-pub struct Serve {}
+pub struct Serve {
+    #[clap(default_value = ".")]
+    site_path: String
+}
 
 impl Serve {
     pub async fn run(&self) {
-        let server_root = Path::new("output");
-    
-        if Path::exists(server_root) {
-            Generate::default().run().await
-        }
-    
-        let site = warp::get().and(warp::fs::dir(server_root));
-    
-        if let Ok(ip_address) = local_ip() {
-            println!("website viewable at {}:8080", ip_address);
-        }
-    
-        let (_clean, _server) = future::join(warp::serve(site)
-        .run(([0, 0, 0, 0], 8080)), refresh_output_folder()).await;
 
+        match fs::canonicalize(self.site_path) {
+            Ok(real_path) => {
+                let server_root = Path::new("output");
+    
+                if Path::exists(server_root) {
+                    Generate::default().run().await
+                }
+    
+                let site = warp::get().and(warp::fs::dir(server_root));
+    
+                if let Ok(ip_address) = local_ip() {
+                    println!("website viewable at {}:8080", ip_address);
+                }
+    
+                let (_clean, _server) = future::join(warp::serve(site)
+                .run(([0, 0, 0, 0], 8080)), refresh_output_folder()).await;
+            },
+            Err(error) => println!("{}", error)
+        }
     }
     
 }
