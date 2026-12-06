@@ -8,13 +8,15 @@ use http::Uri;
 pub struct Store {
     assets: String,
     content_dir: String,
+    site_path: String
 }
 
 impl Store {
-    pub fn from(assets: &str, content: &str) -> Self {
+    pub fn from(assets: &str, content: &str, site_path: &str) -> Self {
         Self {
             assets: assets.to_owned(),
-            content_dir: content.to_owned()
+            content_dir: content.to_owned(),
+            site_path: site_path.to_owned()
         }
     }
 
