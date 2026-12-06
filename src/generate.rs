@@ -36,7 +36,7 @@ impl Generate {
             Ok(root) => {
                 let output_path = root.join("output");
 
-                let store = Store::from("assets", "content");
+                let store = Store::from("assets", "content", root.as_path().to_str().unwrap());
     
                 if !output_path.as_path().exists() {
                     if let Err(error) = create_dir_all(output_path.clone()) {
