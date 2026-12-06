@@ -1,5 +1,5 @@
 use serde::{ Deserialize, Serialize };
-use std::{collections::HashMap, fs::File, io::{ self, Read }, sync::LazyLock };
+use std::{collections::HashMap, fs::File, io::{ self, Read }, path::PathBuf, sync::LazyLock };
 use crate::{ Configuration,  
     Metadata };
 use yaml_front_matter::YamlFrontMatter;
@@ -30,10 +30,10 @@ impl Page {
         }
     }
 
-    pub fn content_html(&self, config: &Configuration) -> String {
+    pub fn content_html(&self, config: &Configuration, site: &PathBuf) -> String {
         let mut content = self.content.replace("{{site}}", &config.url.to_string());
 
-        if let Ok(legend) = legend("interwiki.conf") {
+        if let Ok(legend) = legend(site.join("interwiki.conf").as_path().to_str().unwrap()) {
             content = interwiki::parse(&content, &legend);
         }
 
@@ -45,14 +45,14 @@ impl Page {
         html_output
     }
 
-    pub fn render(&self, config: &Configuration, templates: &LazyLock<Tera>, feed: &str) -> Result<String, String> {
+    pub fn render(&self, config: &Configuration, templates: &LazyLock<Tera>, feed: &str, path: &PathBuf) -> Result<String, String> {
         let output_url = format!("{}.html", self.metadata.slug);
     
         let mut context = Context::new();
         context.insert("site", &config);
         context.insert("feed_url", feed);
         context.insert("page", &self);
-        context.insert("content", &self.content_html(config));
+        context.insert("content", &self.content_html(config, path));
         context.insert("output_file", &output_url);
 
         match self.metadata.date {
