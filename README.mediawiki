@@ -27,7 +27,7 @@ This static site generator is my homebrewed solution to that trouble.
 <dl>
 <dt style="font-weight:bold">0.6</dt>
 <dd>
-<p>Allow directory to be specified when generating and cleaning site, 
+<p>Allow directory to be specified when generating, cleaning, and previewing site, 
 thereby not requiring you to be in the root directory.</p>
 <p>This <strong>should</strong> also fix the issue of 
 being unable to generate a site from the AppImage.</p>
