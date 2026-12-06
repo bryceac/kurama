@@ -1,5 +1,5 @@
 use serde::{ Deserialize, Serialize };
-use std::{collections::HashMap, fs::File, io::{ self, Read }, path::Path, sync::LazyLock };
+use std::{collections::HashMap, fs::File, io::{ self, Read }, path::Path };
 use crate::{ Configuration,  
     Metadata };
 use yaml_front_matter::YamlFrontMatter;
@@ -45,7 +45,7 @@ impl Page {
         html_output
     }
 
-    pub fn render(&self, config: &Configuration, templates: &LazyLock<Tera>, feed: &str, root: &str) -> Result<String, String> {
+    pub fn render(&self, config: &Configuration, templates: &Tera, feed: &str, root: &str) -> Result<String, String> {
         let output_url = format!("{}.html", self.metadata.slug);
     
         let mut context = Context::new();

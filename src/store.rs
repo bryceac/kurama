@@ -1,4 +1,4 @@
-use std::{ fs, path::{ Path, PathBuf }, sync::LazyLock, collections::HashSet };
+use std::{ fs, path::{ Path, PathBuf }, collections::HashSet };
 use fs_extra::dir;
 use jfeed::{Item, Dates, Author, Content, Feed, FeedVersion };
 use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag };
@@ -100,7 +100,7 @@ impl Store {
         .collect()
     }
 
-    pub fn generate_pages(&self, config: &Configuration, templates: &LazyLock<Tera>, p: &str) {
+    pub fn generate_pages(&self, config: &Configuration, templates: &Tera, p: &str) {
         let output_path = Path::new(p);
         let feed = feed_url(config, "", 1);
         for (index, page) in self.pages().iter().enumerate() {
@@ -125,7 +125,7 @@ impl Store {
         }
     }
     
-    pub fn generate_posts(&self, config: &Configuration, templates: &LazyLock<Tera>, p: &str) {
+    pub fn generate_posts(&self, config: &Configuration, templates: &Tera, p: &str) {
         let output_path = Path::new(p);
         let feed = feed_url(config, "", 1);
 
@@ -153,7 +153,7 @@ impl Store {
         }
     }
 
-    pub fn generate_archive(&self, config: &Configuration, templates: &LazyLock<Tera>, name: &str, t: ArchiveType, p: &str) {
+    pub fn generate_archive(&self, config: &Configuration, templates: &Tera, name: &str, t: ArchiveType, p: &str) {
         if !config.blog_path.is_empty() && config.blog_name.is_empty() {
             println!("Blog name must be provided if a path is specified.");
             return;
@@ -191,7 +191,7 @@ impl Store {
         }
     }
 
-    pub fn generate_tag_archives(&self, config: &Configuration, templates: &LazyLock<Tera>, p: &str) {
+    pub fn generate_tag_archives(&self, config: &Configuration, templates: &Tera, p: &str) {
         for tag in self.tags() {
             println!("attempting to create archive for tag '{}'", tag);
             self.generate_archive(config, templates, &tag.name, ArchiveType::Tag, p)

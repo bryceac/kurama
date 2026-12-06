@@ -8,21 +8,6 @@ use crate::{ Configuration,
 use tera::{Tera, Kwargs, State};
 use rslug::Slugifier;
 
-static TEMPLATES: LazyLock<Tera> = LazyLock::new(|| {
-    let mut tera = Tera::default();
-
-    tera.register_filter("date", tera_contrib::dates::date);
-    tera.register_filter("slugify", | s: &str, _: Kwargs, _: &State | {
-        let slugify_with_underscore = Slugifier::new()
-        .separator("_");
-
-        slugify_with_underscore.slugify(s)
-    });
-    tera.load_from_glob("templates/*.html").expect("Something went wrong");
-    tera.autoescape_on(Vec::<&str>::new());
-    tera
-});
-
 #[derive(Default, Parser)]
 #[clap(version = "0.3", about = "build the website", long_about = None)]
 pub struct Generate {
@@ -44,11 +29,23 @@ impl Generate {
                     }
                 }
 
+                let mut tera = Tera::default();
+
+                tera.register_filter("date", tera_contrib::dates::date);
+                tera.register_filter("slugify", | s: &str, _: Kwargs, _: &State | {
+                    let slugify_with_underscore = Slugifier::new()
+                    .separator("_");
+
+                    slugify_with_underscore.slugify(s)
+                });
+                tera.load_from_glob(root.join("templates/*.html").as_path().to_str().unwrap()).expect("Something went wrong");
+                tera.autoescape_on(Vec::<&str>::new());
+
                 store.copy_assets(&output_path.as_path().to_str().unwrap());
     
                 let site_configuration = Configuration::from_file(root.join("config.json").as_path().to_str().unwrap()).expect("Could not load configuration");
     
-                store.generate_pages(&site_configuration, &TEMPLATES, &output_path.as_path().to_str().unwrap());
+                store.generate_pages(&site_configuration, &tera, &output_path.as_path().to_str().unwrap());
 
                 if !store.posts().is_empty() {
                     let blog_path = if site_configuration.blog_path.is_empty() {
@@ -57,9 +54,9 @@ impl Generate {
                         &format!("{}/{}/posts", output_path.as_path().to_str().unwrap(), site_configuration.blog_path)
                     };
 
-                    store.generate_posts(&site_configuration, &TEMPLATES, blog_path);
-                    store.generate_archive(&site_configuration, &TEMPLATES, "", ArchiveType::Blog, output_path.as_path().to_str().unwrap());
-                    store.generate_tag_archives(&site_configuration, &TEMPLATES, output_path.as_path().to_str().unwrap());
+                    store.generate_posts(&site_configuration, &tera, blog_path);
+                    store.generate_archive(&site_configuration, &tera, "", ArchiveType::Blog, output_path.as_path().to_str().unwrap());
+                    store.generate_tag_archives(&site_configuration, &tera, output_path.as_path().to_str().unwrap());
 
                     store.generate_feed(&site_configuration, "", output_path.as_path().to_str().unwrap());
                     store.generate_tag_feeds(&site_configuration, output_path.as_path().to_str().unwrap());
