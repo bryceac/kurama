@@ -16,7 +16,7 @@ pub struct Generate {
 }
 
 impl Generate {
-    fn from(s: &str) -> Self {
+    pub fn from(s: &str) -> Self {
         Self {
             site_path: s.to_owned()
         }

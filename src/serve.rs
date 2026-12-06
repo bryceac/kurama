@@ -1,5 +1,5 @@
 use clap::Parser;
-use std::{error, fs, path::Path, println};
+use std::{fs, path::Path, println};
 
 use crate::{generate::Generate, clean::Clean};
 
@@ -19,12 +19,12 @@ pub struct Serve {
 impl Serve {
     pub async fn run(&self) {
 
-        match fs::canonicalize(self.site_path) {
+        match fs::canonicalize(self.site_path.clone()) {
             Ok(real_path) => {
-                let server_root = Path::new("output");
+                let server_root = real_path.join("output");
     
-                if Path::exists(server_root) {
-                    Generate::default().run().await
+                if !Path::exists(&server_root) {
+                    Generate::from(real_path.as_path().to_str().unwrap()).run().await
                 }
     
                 let site = warp::get().and(warp::fs::dir(server_root));
