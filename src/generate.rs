@@ -1,7 +1,7 @@
 use clap::Parser;
-use std::{ fs::{ 
+use std::fs::{ 
     self, create_dir_all,
-}, sync::LazyLock, };
+};
 use crate::{ Configuration,
      Store, 
      archive::ArchiveType };
