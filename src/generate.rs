@@ -16,6 +16,12 @@ pub struct Generate {
 }
 
 impl Generate {
+    fn from(s: &str) -> Self {
+        Self {
+            site_path: s.to_owned()
+        }
+    }
+    
     pub async fn run(&self) {
         match fs::canonicalize(&self.site_path) {
             Ok(root) => {
