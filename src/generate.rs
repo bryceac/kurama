@@ -1,8 +1,7 @@
 use clap::Parser;
 use std::{ fs::{ 
-    create_dir_all,
-}, path::{ Path },
-    sync::LazyLock, };
+    self, create_dir_all,
+}, sync::LazyLock, };
 use crate::{ Configuration,
      Store, 
      archive::ArchiveType };
@@ -28,45 +27,50 @@ static TEMPLATES: LazyLock<Tera> = LazyLock::new(|| {
 #[clap(version = "0.3", about = "build the website", long_about = None)]
 pub struct Generate {
     #[clap(default_value = ".")]
-    let site_path: String
+    site_path: String
 }
 
 impl Generate {
     pub async fn run(&self) {
-        let output_path = Path::new("output");
+        match fs::canonicalize(&self.site_path) {
+            Ok(root) => {
+                let output_path = root.join("output");
 
-        let store = Store::from("assets", "content");
+                let store = Store::from("assets", "content");
     
-        if !Path::exists(output_path) {
-            if let Err(error) = create_dir_all(output_path) {
-                println!("{}", error)
-            }
+                if !output_path.as_path().exists() {
+                    if let Err(error) = create_dir_all(output_path.clone()) {
+                        println!("{}", error)
+                    }
+                }
+
+                store.copy_assets(&output_path.as_path().to_str().unwrap());
+    
+                let site_configuration = Configuration::from_file(root.join("config.json").as_path().to_str().unwrap()).expect("Could not load configuration");
+    
+                store.generate_pages(&site_configuration, &TEMPLATES, &output_path.as_path().to_str().unwrap());
+
+                if !store.posts().is_empty() {
+                    let blog_path = if site_configuration.blog_path.is_empty() {
+                        output_path.as_path().to_str().unwrap()
+                    } else {
+                        &format!("{}/{}/posts", output_path.as_path().to_str().unwrap(), site_configuration.blog_path)
+                    };
+
+                    store.generate_posts(&site_configuration, &TEMPLATES, blog_path);
+                    store.generate_archive(&site_configuration, &TEMPLATES, "", ArchiveType::Blog, output_path.as_path().to_str().unwrap());
+                    store.generate_tag_archives(&site_configuration, &TEMPLATES, output_path.as_path().to_str().unwrap());
+
+                    store.generate_feed(&site_configuration, "", output_path.as_path().to_str().unwrap());
+                    store.generate_tag_feeds(&site_configuration, output_path.as_path().to_str().unwrap());
+                }
+
+                store.generate_sitemap(&site_configuration, output_path.as_path().to_str().unwrap());
+
+                println!("Your site is now ready.")
+            },
+            Err(error) => println!("{}", error)
         }
-
-        store.copy_assets("output");
-    
-        let site_configuration = Configuration::from_file("config.json").expect("Could not load configuration");
-    
-        store.generate_pages(&site_configuration, &TEMPLATES, "output");
-
-        if !store.posts().is_empty() {
-            let blog_path = if site_configuration.blog_path.is_empty() {
-                "output/posts"
-            } else {
-                &format!("output/{}/posts", site_configuration.blog_path)
-            };
-
-            store.generate_posts(&site_configuration, &TEMPLATES, blog_path);
-            store.generate_archive(&site_configuration, &TEMPLATES, "", ArchiveType::Blog, "output");
-            store.generate_tag_archives(&site_configuration, &TEMPLATES, "output");
-
-            store.generate_feed(&site_configuration, "", "output");
-            store.generate_tag_feeds(&site_configuration, "output");
-        }
-
-        store.generate_sitemap(&site_configuration, "output");
-
-        println!("Your site is now ready.")
     }
 }
 
