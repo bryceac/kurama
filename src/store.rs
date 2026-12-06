@@ -6,24 +6,22 @@ use tera::Tera;
 use http::Uri;
 
 pub struct Store {
-    assets: String,
-    content_dir: String,
     site_path: String
 }
 
 impl Store {
-    pub fn from(assets: &str, content: &str, site_path: &str) -> Self {
+    pub fn from(site_path: &str) -> Self {
         Self {
-            assets: assets.to_owned(),
-            content_dir: content.to_owned(),
             site_path: site_path.to_owned()
         }
     }
 
     pub fn copy_assets(&self, p: &str) {
         println!("copying assets...");
-        let output_path = Path::new(&self.site_path).join(p);
-        if let Ok(assets) = fs::read_dir(self.assets.clone()) {
+        let site_path = Path::new(&self.site_path);
+        let output_path = site_path.join(p);
+        let assets = site_path.join("assets");
+        if let Ok(assets) = fs::read_dir(assets) {
             for item in assets {
                 if let Ok(entry) = item {
                     let path = PathBuf::from(entry.path());
@@ -45,7 +43,7 @@ impl Store {
     fn retrieve_pages(&self) -> Vec<Page> {
         let mut pages: Vec<Page> = vec![];
 
-        if let Ok(files) = fs::read_dir(self.content_dir.clone()) {
+        if let Ok(files) = fs::read_dir(Path::new(&self.site_path).join("content")) {
             for item in files {
                 if let Ok(entry) = item {
                    if let Some(file_path) = entry.path().to_str() {
