@@ -22,7 +22,7 @@ impl Store {
 
     pub fn copy_assets(&self, p: &str) {
         println!("copying assets...");
-        let output_path = Path::new(p);
+        let output_path = Path::new(&self.site_path).join(p);
         if let Ok(assets) = fs::read_dir(self.assets.clone()) {
             for item in assets {
                 if let Ok(entry) = item {
