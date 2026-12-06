@@ -11,6 +11,12 @@ pub struct Clean {
 }
 
 impl Clean {
+    pub fn from(s: &str) -> Self {
+        Self {
+            site_path: s.to_owned()
+        }
+    }
+
     pub async fn run(&self) {
         match fs::canonicalize(&self.site_path) {
             Ok(real_path) => if let Err(error) = dir::remove(real_path.join("output")) {
