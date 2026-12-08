@@ -25,6 +25,11 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
+<dt style="font-weight:bold">0.6.1</dt>
+<dd>
+<p>Update JSON feed library to latest version.</p>
+<p>Released Dec. 8, 2026</p>
+</dd>
 <dt style="font-weight:bold">0.6</dt>
 <dd>
 <p>Allow directory to be specified when generating, cleaning, and previewing site, 
