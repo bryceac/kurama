@@ -46,10 +46,14 @@ impl Store {
         if let Ok(files) = fs::read_dir(Path::new(&self.site_path).join("content")) {
             for item in files {
                 if let Ok(entry) = item {
-                   if let Some(file_path) = entry.path().to_str() {
-                       if let Ok(page) = Page::from_file(file_path) {
-                            pages.push(page);
-                       }
+                   if entry.path().is_dir() {
+                        pages_in_directory(&mut pages, &entry.path())
+                   } else {
+                        if let Some(file_path) = entry.path().to_str() {
+                            if let Ok(page) = Page::from_file(file_path) {
+                                pages.push(page);
+                            }
+                        }
                    }
                 }
             }
@@ -589,4 +593,18 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
     path.push_str("/");
     path.push_str(&feed);
     path
+}
+
+fn pages_in_directory(pages: &mut Vec<Page>, path: &PathBuf) {
+    if let Ok(files) = fs::read_dir(Path::new(&path).join("content")) {
+        for item in files {
+            if let Ok(entry) = item {
+                if let Some(file_path) = entry.path().to_str() {
+                    if let Ok(page) = Page::from_file(file_path) {
+                        pages.push(page);
+                    }
+                }
+            }
+        }
+    }
 }
