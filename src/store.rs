@@ -596,7 +596,7 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
 }
 
 fn pages_in_directory(pages: &mut Vec<Page>, path: &PathBuf) {
-    if let Ok(files) = fs::read_dir(Path::new(&path).join("content")) {
+    if let Ok(files) = fs::read_dir(path) {
         for item in files {
             if let Ok(entry) = item {
                 if let Some(file_path) = entry.path().to_str() {
