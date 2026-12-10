@@ -27,7 +27,7 @@ This static site generator is my homebrewed solution to that trouble.
 <dl>
 <dt style="font-weight:bold">0.6.2</dt>
 <dd>
-<p>subdirectories are now supported in content, 
+<p>subdirectories are now supported in content directory, 
 which allows pages and posts to be better organized.</p>
 <p>Released Dec. 9, 2026</p>
 </dd>
