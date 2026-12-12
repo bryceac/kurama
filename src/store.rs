@@ -1,10 +1,7 @@
 use std::{ fs, path::{ Path, PathBuf }, collections::HashSet };
 use fs_extra::dir;
 use jfeed::{Item, Dates, Author, Content, Feed, FeedVersion };
-#[cfg(target_family = "unix")]
-use walkdir::DirEntry;
-#[cfg(target_family = "windows")]
-use walkdir::DirEntry;
+use walkdir::{DirEntry, WalkDir};
 use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag };
 use tera::Tera;
 use http::Uri;
@@ -47,7 +44,7 @@ impl Store {
     fn retrieve_pages(&self) -> Vec<Page> {
         let mut pages: Vec<Page> = vec![];
 
-        if let Ok(files) = fs::read_dir(Path::new(&self.site_path).join("content")) {
+        /* if let Ok(files) = fs::read_dir(Path::new(&self.site_path).join("content")) {
             for item in files {
                 if let Ok(entry) = item {
                    if entry.path().is_dir() {
@@ -59,6 +56,19 @@ impl Store {
                             }
                         }
                    }
+                }
+            }
+        } */
+
+        let walker = WalkDir::new(Path::new(&self.site_path).join("content"))
+        .into_iter()
+        .filter_map(|e| Result::ok(e))
+        .filter(|e| !is_hidden(e));
+
+        for entry in walker {
+            if entry.path().is_file() {
+                if let Ok(page) = Page::from_file(entry.path().to_str()) {
+                    pages.push(page);
                 }
             }
         }
