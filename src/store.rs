@@ -67,7 +67,7 @@ impl Store {
 
         for entry in walker {
             if entry.path().is_file() {
-                if let Ok(page) = Page::from_file(entry.path().to_str()) {
+                if let Ok(page) = Page::from_file(entry.path().to_str().unwrap()) {
                     pages.push(page);
                 }
             }
