@@ -27,7 +27,8 @@ This static site generator is my homebrewed solution to that trouble.
 <dl>
 <dt style="font-weight:bold">0.6.3</dt>
 <dd>
-<p>allow users to create folders.</p>
+<p>allow users to create folders, and fix bugs that occur 
+when using as a blog platform.</p>
 <p>Released Dec. 12, 2026</p>
 </dd>
 <dt style="font-weight:bold">0.6.2</dt>
