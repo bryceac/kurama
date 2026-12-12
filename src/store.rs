@@ -603,13 +603,12 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
             "feed.json".to_owned()
         },
         PaginationMethod::Dir => if page > 1 {
-            format!("{}/feed.json", page)
+            format!("/{}/feed.json", page)
         } else {
             "feed.json".to_owned()
         }
     };
 
-    path.push_str("/");
     path.push_str(&feed);
     path
 }
