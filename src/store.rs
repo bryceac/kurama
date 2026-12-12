@@ -1,6 +1,10 @@
 use std::{ fs, path::{ Path, PathBuf }, collections::HashSet };
 use fs_extra::dir;
 use jfeed::{Item, Dates, Author, Content, Feed, FeedVersion };
+#[cfg(target_family = "unix")]
+use walkdir::DirEntry;
+#[cfg(target_family = "windows")]
+use walkdir::DirEntry;
 use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag };
 use tera::Tera;
 use http::Uri;
@@ -584,16 +588,15 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
     path
 }
 
-fn pages_in_directory(pages: &mut Vec<Page>, path: &PathBuf) {
-    if let Ok(files) = fs::read_dir(path) {
-        for item in files {
-            if let Ok(entry) = item {
-                if let Some(file_path) = entry.path().to_str() {
-                    if let Ok(page) = Page::from_file(file_path) {
-                        pages.push(page);
-                    }
-                }
-            }
-        }
-    }
+#[cfg(target_family = "windows")]
+fn is_hidden(e: &DirEntry) -> bool {
+    let metadata = fs::metadata(entry.path()).unwrap();
+    let attributes = metadata.file_attributes();
+
+    attributes == FILE_ATTRIBUTE_HIDDEN
+}
+
+#[cfg(target_family = "unix")]
+fn is_hidden(e: &DirEntry) -> bool {
+    e.is_hidden()
 }
