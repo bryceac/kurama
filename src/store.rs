@@ -609,6 +609,7 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
         }
     };
 
+    path.push_str("/");
     path.push_str(&feed);
     path
 }
