@@ -583,7 +583,7 @@ fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
 
 fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> String {
     let mut path = if !config.blog_path.is_empty() {
-        format!("{}/", config.blog_path.clone());
+        format!("{}/", config.blog_path.clone())
     } else {
         String::default()
     };
