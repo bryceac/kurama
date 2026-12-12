@@ -142,8 +142,6 @@ impl Store {
                     .join(post.metadata.date_components()[1].clone())
                     .join(post.metadata.date_components()[2].clone());
 
-                    let _ = fs::create_dir_all(post_dir.clone()).unwrap();
-
                     let file_path = post_dir.clone().join(output_file);
 
                     if let Err(error) = html.save(file_path.to_str().unwrap()) {
@@ -258,8 +256,6 @@ impl Store {
             }
 
             let file_path = output_dir.join(feed_output_path(config, &order_dir, page));
-
-            let _ = fs::create_dir_all(file_path.clone().parent().unwrap()).unwrap();
 
             match feed_builder.build() {
                 Ok(feed) => {
@@ -401,8 +397,6 @@ fn write_archive(content: &str, config: &Configuration, page: usize, output_dir:
                 archive_dir.join(output_file)
             };
 
-            let _ = fs::create_dir_all(file_path.clone().parent().unwrap()).unwrap();
-
             if let Err(error) = content.save(file_path.to_str().unwrap()) {
                 println!("{}", error);
             }
@@ -418,8 +412,6 @@ fn write_archive(content: &str, config: &Configuration, page: usize, output_dir:
             } else {
                 output_dir.join(output_file)
             };
-
-            let _ = fs::create_dir_all(file_path.clone().parent().unwrap()).unwrap();
 
             if let Err(error) = content.save(file_path.to_str().unwrap()) {
                 println!("{}", error);
@@ -443,8 +435,6 @@ fn write_archive(content: &str, config: &Configuration, page: usize, output_dir:
                 }
             };
 
-            let _ = fs::create_dir_all(file_path.clone().parent().unwrap()).unwrap();
-
             if let Err(error) = content.save(file_path.to_str().unwrap()) {
                 println!("{}", error);
             }
@@ -464,7 +454,6 @@ fn write_archive(content: &str, config: &Configuration, page: usize, output_dir:
                     output_dir.join(output_file)
                 }
             };
-            let _ = fs::create_dir_all(file_path.clone().parent().unwrap()).unwrap();
 
             if let Err(error) = content.save(file_path.to_str().unwrap()) {
                 println!("{}", error);
