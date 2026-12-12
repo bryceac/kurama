@@ -1,7 +1,7 @@
-use std::{ fs, path::{ Path, PathBuf }, collections::HashSet };
+use std::{ collections::HashSet, fs, path::{ Path, PathBuf }, println };
 use fs_extra::dir;
 use jfeed::{Item, Dates, Author, Content, Feed, FeedVersion };
-use walkdir::{DirEntry, WalkDir};
+use walkdir::WalkDir;
 use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag };
 use tera::Tera;
 use http::Uri;
@@ -62,8 +62,8 @@ impl Store {
 
         let walker = WalkDir::new(Path::new(&self.site_path).join("content"))
         .into_iter()
-        .filter_map(|e| Result::ok(e))
-        .filter(|e| !is_hidden(e));
+        .filter_entry(|e| !e.is_hidden())
+        .filter_map(|e| Result::ok(e));
 
         for entry in walker {
             if entry.path().is_file() {
@@ -124,6 +124,22 @@ impl Store {
             if config.blog_path.is_empty() && !self.posts().is_empty() && page.metadata.slug == "index" {
                 println!("Skipping this file because index.html is not allowed here.");
                 continue;
+            }
+
+            match page.metadata.slug.clone() {
+                p if p.starts_with("posts/") => {
+                    println!("This directory is reserved for posts, so this file is being skipped.");
+                    continue;
+                },
+                p if p.starts_with("tags/") => {
+                    println!("This directory is reserved for tags, so this file is being skipped.");
+                    continue;
+                },
+                p if !config.blog_path.is_empty() && p.starts_with(&format!("{}/", config.blog_path)) => {
+                    println!("This directory has been reserved for your news feed and/or blog, so this file is being skipped.")
+                    continue;
+                },
+                _ => {}
             }
             
             match page.render(config, templates, &feed, &self.site_path) {
@@ -596,17 +612,4 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
     path.push_str("/");
     path.push_str(&feed);
     path
-}
-
-#[cfg(target_family = "windows")]
-fn is_hidden(e: &DirEntry) -> bool {
-    let metadata = fs::metadata(entry.path()).unwrap();
-    let attributes = metadata.file_attributes();
-
-    attributes == FILE_ATTRIBUTE_HIDDEN
-}
-
-#[cfg(not(target_family = "windows"))]
-fn is_hidden(e: &DirEntry) -> bool {
-    e.is_hidden()
 }
