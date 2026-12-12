@@ -44,22 +44,6 @@ impl Store {
     fn retrieve_pages(&self) -> Vec<Page> {
         let mut pages: Vec<Page> = vec![];
 
-        /* if let Ok(files) = fs::read_dir(Path::new(&self.site_path).join("content")) {
-            for item in files {
-                if let Ok(entry) = item {
-                   if entry.path().is_dir() {
-                        pages_in_directory(&mut pages, &entry.path())
-                   } else {
-                        if let Some(file_path) = entry.path().to_str() {
-                            if let Ok(page) = Page::from_file(file_path) {
-                                pages.push(page);
-                            }
-                        }
-                   }
-                }
-            }
-        } */
-
         let walker = WalkDir::new(Path::new(&self.site_path).join("content"))
         .into_iter()
         .filter_entry(|e| !e.is_hidden())
