@@ -55,7 +55,7 @@ impl Generate {
 
                 if !store.posts().is_empty() {
                     let blog_path = if site_configuration.blog_path.is_empty() {
-                        output_path.as_path().to_str().unwrap()
+                        &format!("{}/posts", output_path.as_path().to_str().unwrap())
                     } else {
                         &format!("{}/{}/posts", output_path.as_path().to_str().unwrap(), site_configuration.blog_path)
                     };
