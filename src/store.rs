@@ -583,16 +583,12 @@ fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
 
 fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> String {
     let mut path = if !config.blog_path.is_empty() {
-        config.blog_path.clone()
+        format!("{}/", config.blog_path.clone());
     } else {
         String::default()
     };
 
     if !order_dir.is_empty() {
-        if !path.is_empty() {
-            path.push_str("/");
-        }
-
         path.push_str(&format!("tags/{}/", order_dir));
     }
 
@@ -603,7 +599,7 @@ fn feed_output_path(config: &Configuration, order_dir: &str, page: usize) -> Str
             "feed.json".to_owned()
         },
         PaginationMethod::Dir => if page > 1 {
-            format!("/{}/feed.json", page)
+            format!("{}/feed.json", page)
         } else {
             "feed.json".to_owned()
         }
