@@ -606,7 +606,7 @@ fn is_hidden(e: &DirEntry) -> bool {
     attributes == FILE_ATTRIBUTE_HIDDEN
 }
 
-#[cfg(target_family = "unix")]
+#[cfg(not(target_family = "windows"))]
 fn is_hidden(e: &DirEntry) -> bool {
     e.is_hidden()
 }
