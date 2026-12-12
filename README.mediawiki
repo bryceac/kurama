@@ -25,9 +25,10 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
-<dt style="font-weight:bold">0.6.2</dt>
+<dt style="font-weight:bold">0.6.3</dt>
 <dd>
 <p>allow users to create folders.</p>
+<p>Released Dec. 12, 2026</p>
 </dd>
 <dt style="font-weight:bold">0.6.2</dt>
 <dd>
