@@ -168,6 +168,7 @@ impl Store {
                     let output_file = format!("{}.html", post.metadata.slug);
     
                     let post_dir = output_path
+                    .join("posts")
                     .join(post.metadata.date_components()[0].clone())
                     .join(post.metadata.date_components()[1].clone())
                     .join(post.metadata.date_components()[2].clone());
