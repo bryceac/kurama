@@ -136,7 +136,7 @@ impl Store {
                     continue;
                 },
                 p if !config.blog_path.is_empty() && p.starts_with(&format!("{}/", config.blog_path)) => {
-                    println!("This directory has been reserved for your news feed and/or blog, so this file is being skipped.")
+                    println!("This directory has been reserved for your news feed and/or blog, so this file is being skipped.");
                     continue;
                 },
                 _ => {}
