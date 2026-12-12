@@ -1,6 +1,6 @@
 =kurama=
 
-'''Version:''' 0.6.2
+'''Version:''' 0.6.3
 
 '''Description:''' Simple Static site generator written in Rust
 
@@ -25,6 +25,10 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
+<dt style="font-weight:bold">0.6.2</dt>
+<dd>
+<p>allow users to create folders.</p>
+</dd>
 <dt style="font-weight:bold">0.6.2</dt>
 <dd>
 <p>subdirectories are now supported in content directory, 
