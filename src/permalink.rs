@@ -67,7 +67,7 @@ impl Tag {
 }
 
 impl Function<TeraResult<String>> for Tag {
-    fn call(&self, kwargs: tera::Kwargs, state: &tera::State) -> TeraResult<String> {
+    fn call(&self, kwargs: tera::Kwargs, _state: &tera::State) -> TeraResult<String> {
         let tag = kwargs.get::<String>("tag")?;
 
         if let Some(tag) = tag {
