@@ -807,6 +807,7 @@ dependencies = [
  "http-serde-ext",
  "interwiki",
  "jfeed",
+ "jiff 1.1.1",
  "local-ip-address",
  "pulldown-cmark",
  "rslug",
