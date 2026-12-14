@@ -2,10 +2,8 @@ use clap::Parser;
 use std::fs::{ 
     self, create_dir_all,
 };
-use crate::{ Configuration,
-     Store, 
-     archive::ArchiveType };
-use tera::{Tera, Kwargs, State};
+use crate::{ Configuration, Store, archive::ArchiveType, permalink::Post };
+use tera::{Function, Kwargs, State, Tera};
 use rslug::Slugifier;
 
 #[derive(Default, Parser)]
@@ -28,6 +26,9 @@ impl Generate {
                 let output_path = root.join("output");
 
                 let store = Store::from(root.as_path().to_str().unwrap());
+                let site_configuration = Configuration::from_file(root.join("config.json").as_path().to_str().unwrap()).expect("Could not load configuration");
+
+                let post_permalink = Post::from(&site_configuration, &store.posts());
     
                 if !output_path.as_path().exists() {
                     if let Err(error) = create_dir_all(output_path.clone()) {
@@ -44,12 +45,11 @@ impl Generate {
 
                     slugify_with_underscore.slugify(s)
                 });
+                tera.register_function("post_permalink", move |kwargs: Kwargs, state: &State | post_permalink.call(kwargs, state));
                 tera.load_from_glob(root.join("templates/*.html").as_path().to_str().unwrap()).expect("Something went wrong");
                 tera.autoescape_on(Vec::<&str>::new());
 
                 store.copy_assets(&output_path.as_path().to_str().unwrap());
-    
-                let site_configuration = Configuration::from_file(root.join("config.json").as_path().to_str().unwrap()).expect("Could not load configuration");
     
                 store.generate_pages(&site_configuration, &tera, &output_path.as_path().to_str().unwrap());
 
