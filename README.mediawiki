@@ -1,6 +1,6 @@
 =kurama=
 
-'''Version:''' 0.7.1
+'''Version:''' 0.7.2
 
 '''Description:''' Simple Static site generator written in Rust
 
@@ -25,6 +25,11 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
+<dt style="font-weight:bold">0.7.2</dt>
+<dd>
+<p>Add template functions to help get permalinks.</p>
+<p>Released Dec. 14, 2026</p>
+</dd>
 <dt style="font-weight:bold">0.7.1</dt>
 <dd>
 <p>Move away from chrono.</p>
