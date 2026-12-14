@@ -4,6 +4,7 @@ use tera::{Function, TeraResult};
 
 use crate::{ Configuration, Page };
 
+/// function to make getting post permalinks in templates easier
 pub struct Post {
     config: Configuration,
     posts: Vec<Page>
@@ -19,6 +20,10 @@ impl Post {
 }
 
 impl Function<TeraResult<String>> for Post {
+    /**
+     * call will produce the appropriate permalink for the site's configuration.
+     * However, if the provided slug is not found, the string will be empty.
+     */
     fn call(&self, kwargs: tera::Kwargs, _: &tera::State) -> TeraResult<String> {
         let slug = kwargs.get::<String>("slug")?;
 
