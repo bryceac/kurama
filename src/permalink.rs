@@ -38,7 +38,7 @@ impl Function<TeraResult<String>> for Post {
                 let date_path = post.metadata.date_components()
                 .join("/");
 
-                url.push_str(&format!("posts/{}/{}", date_path, slug));
+                url.push_str(&format!("posts/{}/{}.html", date_path, slug));
 
                 Ok(url)
             } else {
