@@ -1,5 +1,3 @@
-use std::any::Any;
-
 use tera::{Function, TeraResult};
 
 use crate::{ Configuration, Page };
