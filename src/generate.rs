@@ -7,7 +7,7 @@ use tera::{Function, Kwargs, State, Tera};
 use rslug::Slugifier;
 
 #[derive(Default, Parser)]
-#[clap(version = "0.3.1", about = "build the website", long_about = None)]
+#[clap(version = "0.3.2", about = "build the website", long_about = None)]
 pub struct Generate {
     #[clap(default_value = ".")]
     site_path: String
