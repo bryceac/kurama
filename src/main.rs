@@ -10,6 +10,7 @@ mod link;
 mod metadata;
 mod page;
 mod paginator;
+mod permalink;
 mod section;
 mod serve;
 mod save_string;
@@ -31,8 +32,7 @@ use crate::{
     metadata::Metadata as Metadata, 
     section::Section as Section,
     page::Page as Page,
-    paginator::Paginator as Paginator,
-    paginator::PaginationMethod as PaginationMethod,
+    paginator::{ Paginator as Paginator, PaginationMethod as PaginationMethod },
     save_string::Save as Save,
     store::Store as Store,
     taxonomy::{ Taxonomy as Taxonomy, Tag as Tag }
