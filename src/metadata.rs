@@ -1,4 +1,4 @@
-use chrono::{ DateTime, Local };
+use jiff::Timestamp;
 use serde::{ Deserialize, Serialize };
 use crate::Tag;
 
@@ -6,7 +6,7 @@ use crate::Tag;
 pub struct Metadata {
     #[serde(default="String::default")]
     pub title: String,
-    pub date: Option<DateTime<Local>>,
+    pub date: Option<Timestamp>,
     pub slug: String,
     #[serde(default)]
     pub tags: Vec<Tag>
@@ -15,7 +15,7 @@ pub struct Metadata {
 impl Metadata {
     pub fn date_components(&self) -> Vec<String> {
         if let Some(date) = self.date {
-            let components: Vec<String> = date.to_rfc3339()
+            let components: Vec<String> = date.to_string()
                 .split("T")
                 .map(|c| c.to_owned())
                 .collect();

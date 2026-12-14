@@ -543,7 +543,7 @@ fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
     let permalink = permalink_for_post(post, config);
 
     let dates = Dates::builder()
-    .set_published(&post.metadata.date.unwrap().to_rfc3339())
+    .set_published(&post.metadata.date.unwrap().to_string())
     .build().unwrap();
 
     let author = Author::builder()
