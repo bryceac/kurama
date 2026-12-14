@@ -58,7 +58,7 @@ pub struct Tag {
 }
 
 impl Tag {
-    pub fn with_configuration(config: &Configuration, tags: &Vec<BlogTag>) -> Self {
+    pub fn from(config: &Configuration, tags: &Vec<BlogTag>) -> Self {
         Self { 
             config: config.clone(),
             tags: tags.clone() 

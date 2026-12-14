@@ -2,7 +2,7 @@ use clap::Parser;
 use std::fs::{ 
     self, create_dir_all,
 };
-use crate::{ Configuration, Store, archive::ArchiveType, permalink::Post };
+use crate::{ Configuration, Store, archive::ArchiveType, permalink::{Post, Tag} };
 use tera::{Function, Kwargs, State, Tera};
 use rslug::Slugifier;
 
@@ -29,6 +29,7 @@ impl Generate {
                 let site_configuration = Configuration::from_file(root.join("config.json").as_path().to_str().unwrap()).expect("Could not load configuration");
 
                 let post_permalink = Post::from(&site_configuration, &store.posts());
+                let tag_permalink = Tag::from(&site_configuration, &store.tags());
     
                 if !output_path.as_path().exists() {
                     if let Err(error) = create_dir_all(output_path.clone()) {
@@ -46,6 +47,7 @@ impl Generate {
                     slugify_with_underscore.slugify(s)
                 });
                 tera.register_function("post_permalink", move |kwargs: Kwargs, state: &State | post_permalink.call(kwargs, state));
+                tera.register_function("tag_permalink", move |kwargs: Kwargs, state: &State| tag_permalink.call(kwargs, state));
                 tera.load_from_glob(root.join("templates/*.html").as_path().to_str().unwrap()).expect("Something went wrong");
                 tera.autoescape_on(Vec::<&str>::new());
 
