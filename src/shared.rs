@@ -1,4 +1,4 @@
-use crate::{ Page, Tag };
+use crate::{ Page, Tag, Configuration, taxonomy::Taxonomy };
 
 pub fn permalink_for_post(post: &Page, config: &Configuration) -> String {
   let mut url = config.url.to_string();
@@ -12,7 +12,7 @@ pub fn permalink_for_post(post: &Page, config: &Configuration) -> String {
   let date_path = post.metadata.date_components()
   .join("/");
 
-  url.push_str(&format!("posts/{}/{}.html", date_path, slug));
+  url.push_str(&format!("posts/{}/{}.html", date_path, post.metadata.slug));
 
   url
 }
