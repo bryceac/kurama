@@ -13,6 +13,7 @@ mod paginator;
 mod permalink;
 mod section;
 mod serve;
+mod shared;
 mod save_string;
 mod store;
 mod taxonomy;
