@@ -27,7 +27,7 @@ impl Function<TeraResult<String>> for Post {
 
         if let Some(slug) = slug {
             if let Some(post) = self.posts.iter().find(| post | post.metadata.slug == slug) {
-                Ok(permalink_for_post(&post, &self.config))
+                Ok(permalink_for_post(post, &self.config))
             } else {
                 Ok(String::default())
             }
@@ -59,7 +59,7 @@ impl Function<TeraResult<String>> for Tag {
 
         if let Some(tag) = tag {
             if let Some(stored_tag) = self.tags.iter().find(|t| t.name == tag) {
-                Ok(permalink_for_tag(&stored_tag, &self.config))
+                Ok(permalink_for_tag(stored_tag, &self.config))
             } else {
                 Ok(String::default())
             }
