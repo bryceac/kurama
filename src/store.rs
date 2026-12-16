@@ -485,38 +485,6 @@ fn write_sitemap(links: &Vec<String>, path: &str) {
     }
 }
 
-fn permalink_for_post(post: &Page, config: &Configuration) -> String {
-
-    let path = if !config.blog_path.is_empty() {
-        format!("{}/posts/{}/{}/{}/{}.html", config.blog_path, 
-        post.metadata.date_components()[0], 
-        post.metadata.date_components()[1], 
-        post.metadata.date_components()[2], 
-        post.metadata.slug)
-    } else {
-        format!("posts/{}/{}/{}/{}.html", post.metadata.date_components()[0], 
-        post.metadata.date_components()[1], 
-        post.metadata.date_components()[2], 
-        post.metadata.slug)
-    };
-
-    let mut site_url = format!("{}", config.url);
-    site_url.push_str(&format!("/{}", path));
-    site_url
-}
-
-fn permalink_for_tag(t: &Tag, config: &Configuration) -> String {
-    let path = if !config.blog_path.is_empty() {
-        format!("{}/tags/{}", config.blog_path, t.slug())
-    } else {
-        format!("tags/{}", t.slug())
-    };
-
-    let mut site_url = format!("{}", config.url);
-    site_url.push_str(&format!("/{}", path));
-    site_url
-}
-
 fn feed_title(config: &Configuration, name: &str, page: usize) -> String {
     let title = match (name, config.blog_name.clone()) {
         (n, bn) if n.is_empty() => bn.clone(),
