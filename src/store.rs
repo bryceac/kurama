@@ -2,7 +2,7 @@ use std::{ collections::HashSet, fs, path::{ Path, PathBuf }, println };
 use fs_extra::dir;
 use jfeed::{Item, Dates, Author, Content, Feed, FeedVersion };
 use walkdir::WalkDir;
-use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag };
+use crate::{ Archive, ArchiveType, Page, Configuration, Save, Paginator, PaginationMethod, Taxonomy, Tag, shared::* };
 use tera::Tera;
 use http::Uri;
 
@@ -246,7 +246,7 @@ impl Store {
             let mut feed_builder = Feed::builder();
             feed_builder.set_version(&FeedVersion::JSONFeed1_1);
             if let Some(tag) = tag.clone() {
-                feed_builder.set_home_page(shared::permalink_for_tag(&tag, config));
+                feed_builder.set_home_page(&permalink_for_tag(&tag, config));
             } else {
                 feed_builder.set_home_page(&format!("{}", config.url.clone()));
             }
@@ -504,7 +504,7 @@ fn feed_url(config: &Configuration, order_dir: &str, page: usize) -> String {
 }
 
 fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
-    let permalink = shared::permalink_for_post(post, config);
+    let permalink = permalink_for_post(post, config);
 
     let dates = Dates::builder()
     .set_published(&post.metadata.date.unwrap().to_string())
