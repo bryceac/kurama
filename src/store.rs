@@ -246,11 +246,7 @@ impl Store {
             let mut feed_builder = Feed::builder();
             feed_builder.set_version(&FeedVersion::JSONFeed1_1);
             if let Some(tag) = tag.clone() {
-                if !config.blog_path.is_empty() {
-                    feed_builder.set_home_page(&format!("{}/{}/tags/{}", config.url.clone(), config.blog_path, tag.slug()));
-                } else {
-                    feed_builder.set_home_page(&format!("{}/tags/{}", config.url.clone(), tag.slug()));
-                }
+                feed_builder.set_home_page(shared::permalink_for_tag(&tag, config));
             } else {
                 feed_builder.set_home_page(&format!("{}", config.url.clone()));
             }
@@ -508,7 +504,7 @@ fn feed_url(config: &Configuration, order_dir: &str, page: usize) -> String {
 }
 
 fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
-    let permalink = permalink_for_post(post, config);
+    let permalink = shared::permalink_for_post(post, config);
 
     let dates = Dates::builder()
     .set_published(&post.metadata.date.unwrap().to_string())
