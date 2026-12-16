@@ -27,20 +27,7 @@ impl Function<TeraResult<String>> for Post {
 
         if let Some(slug) = slug {
             if let Some(post) = self.posts.iter().find(| post | post.metadata.slug == slug) {
-                let mut url = self.config.url.to_string();
-
-                if !self.config.blog_path.is_empty() {
-                    url.push_str(&format!("/{}/", self.config.blog_path));
-                } else {
-                    url.push_str("/");
-                }
-
-                let date_path = post.metadata.date_components()
-                .join("/");
-
-                url.push_str(&format!("posts/{}/{}.html", date_path, slug));
-
-                Ok(url)
+                shared::permalink_for_post(&post, &self.config)
             } else {
                 Ok(String::default())
             }
@@ -71,17 +58,8 @@ impl Function<TeraResult<String>> for Tag {
         let tag = kwargs.get::<String>("tag")?;
 
         if let Some(tag) = tag {
-            let mut url = self.config.url.to_string();
-
-            if !self.config.blog_path.is_empty() {
-                url.push_str(&format!("/{}/", self.config.blog_path));
-            } else {
-                url.push_str("/");
-            }
-
             if let Some(stored_tag) = self.tags.iter().find(|t| t.name == tag) {
-                url.push_str(&format!("tags/{}/", stored_tag.slug()));
-                Ok(url)
+                shared::permalink_for_tag(&stored_tag, &self.config)
             } else {
                 Ok(String::default())
             }
