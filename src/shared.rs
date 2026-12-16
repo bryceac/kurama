@@ -1,3 +1,5 @@
+use crate::{ Page, Tag };
+
 pub fn permalink_for_post(post: &Page, config: &Configuration) -> String {
   let mut url = config.url.to_string();
 
