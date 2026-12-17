@@ -25,6 +25,11 @@ This static site generator is my homebrewed solution to that trouble.
 ==Version History==
 
 <dl>
+<dt style="font-weight:bold">0.7.3</dt>
+<dd>
+<p>Add way to get previous and next posts, as well as shorthand methods to link to tags and posts in content body.</p>
+<p>Released Dec. 17, 2026</p>
+</dd>
 <dt style="font-weight:bold">0.7.2</dt>
 <dd>
 <p>Add template functions to help get permalinks.</p>
