@@ -151,10 +151,11 @@ impl Store {
                 Ok(html) => {
                     let output_file = format!("{}.html", post.metadata.slug);
 
+                    let date_path = post.metadata.date_components()
+                    .join("/");
+
                     let post_dir = output_path
-                    .join(post.metadata.date_components()[0].clone())
-                    .join(post.metadata.date_components()[1].clone())
-                    .join(post.metadata.date_components()[2].clone());
+                    .join(date_path);
 
                     let file_path = post_dir.clone().join(output_file);
 
