@@ -170,7 +170,7 @@ fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) ->
     let mut output = String::default();
 
     for m in regex().captures_iter(s) {
-        output = match(output.clone(), parse_post_shorthand(&m[0], config, posts)) {
+        output = match(output.clone(), parse_post_shorthand(&m[1], config, posts)) {
             (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
             (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
             (current, link) if !current.is_empty() && link.is_empty() => current,
