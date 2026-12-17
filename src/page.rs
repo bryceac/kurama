@@ -163,7 +163,7 @@ fn parse_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> S
 }
 
 fn regex() -> LazyLock<Regex> {
-    LazyLock::new(|| Regex::new(r"\{\{(.*?)\}\}").unwrap())
+    LazyLock::new(|| Regex::new(r"\[(.*?)\]").unwrap())
 }
 
 fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> String {
