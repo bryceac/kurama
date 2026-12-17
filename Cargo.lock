@@ -810,6 +810,7 @@ dependencies = [
  "jiff 1.1.1",
  "local-ip-address",
  "pulldown-cmark",
+ "regex",
  "rslug",
  "serde",
  "serde_json",

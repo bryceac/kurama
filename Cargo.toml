@@ -34,6 +34,7 @@ tera-contrib = { version = "0.2.0", features = ["date"] }
 interwiki = "0.1.0"
 walkdir = "3.1.1"
 jiff = { version = "1.1.1", features = ["serde"] }
+regex = "1.13.2"
 
 [package.metadata.deb]
 license-file = ["LICENSE", "4"]
