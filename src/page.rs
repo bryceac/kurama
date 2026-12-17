@@ -134,11 +134,7 @@ fn legend(f: &str) -> Result<HashMap<String, String>, io::Error> {
 }
 
 fn post_from_slug(slug: &str, posts: &Vec<Page>) -> Option<Page> {
-    if let Some(post) =posts.iter().find(|p| p.metadata.slug == slug) {
-        Some(post.clone())
-    } else {
-        None
-    }
+    posts.iter().find(|p| p.metadata.slug == slug).cloned()
 }
 
 fn parse_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> String {
@@ -155,14 +151,13 @@ fn parse_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> S
     .map(|s| s.trim().to_owned())
     .collect::<Vec<String>>();
 
-    if let Some(post) = post_from_slug(s, posts) {
+    if let Some(post) = post_from_slug(&details[0], posts) {
         format!("<a href=\"{}\">{}</a>", permalink_for_post(&post, config), if details.len() > 1 {
             details[1].clone()
         } else {
             post.metadata.title
         })
     } else {
-        println!("could not find {}", details[0]);
         String::default()
     }
 }
