@@ -138,13 +138,13 @@ fn post_from_slug(slug: &str, posts: &Vec<Page>) -> Option<Page> {
 }
 
 fn parse_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> String {
+    if !s.starts_with("post") {
+        return String::default();
+    }
+
     let contents = s.split(":")
     .map(|value| value.to_owned())
     .collect::<Vec<String>>();
-
-    if contents[0] != "post" {
-        return String::default();
-    }
 
     let details = contents.last().unwrap()
     .split("|")
@@ -182,13 +182,13 @@ fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) ->
 }
 
 fn parse_tag_shorthand(s: &str, config: &Configuration) -> String {
+    if !s.starts_with("tag") {
+        return String::default();
+    }
+    
     let contents = s.split(":")
     .map(|value| value.to_owned())
     .collect::<Vec<String>>();
-
-    if contents[0] != "tag" {
-        return String::default();
-    }
 
     let tag = Tag::from(s);
 
