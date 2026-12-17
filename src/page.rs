@@ -30,7 +30,7 @@ impl Page {
         }
     }
 
-    pub fn content_html(&self, config: &Configuration, site: &str) -> String {
+    pub fn content_html(&self, config: &Configuration, site: &str, posts: &Vec<Page>) -> String {
         let mut content = self.content.replace("{{site}}", &config.url.to_string());
 
         if let Ok(legend) = legend(Path::new(site).join("interwiki.conf").as_path().to_str().unwrap()) {
@@ -45,20 +45,24 @@ impl Page {
         html_output
     }
 
-    pub fn render(&self, config: &Configuration, templates: &Tera, feed: &str, root: &str) -> Result<String, String> {
+    pub fn render(&self, config: &Configuration, templates: &Tera, feed: &str, root: &str, posts: &Vec<Page>) -> Result<String, String> {
         let output_url = format!("{}.html", self.metadata.slug);
     
         let mut context = Context::new();
         context.insert("site", &config);
         context.insert("feed_url", feed);
         context.insert("page", &self);
-        context.insert("content", &self.content_html(config, root));
+        context.insert("content", &self.content_html(config, root, posts));
         context.insert("output_file", &output_url);
 
         match self.metadata.date {
-            Some(_) => match templates.render("entry.html", &context) {
-                Ok(output) => Ok(format!("{:#}", output)),
-                Err(errors) => Err(format!("{}", errors))
+            Some(_) => {
+                context.insert("prev_post", &self.prev_post(posts));
+                context.insert("next_post", &self.next_post(posts));
+                match templates.render("entry.html", &context) {
+                    Ok(output) => Ok(format!("{:#}", output)),
+                    Err(errors) => Err(format!("{}", errors))
+                }
             },
             None => match templates.render("page.html", &context) {
                 Ok(output) => Ok(format!("{:#}", output)),
@@ -67,7 +71,29 @@ impl Page {
         }
     }
 
-    
+    fn prev_post(&self, posts: &Vec<Page>) -> Option<Page> {
+        if self != posts.first().unwrap() {
+            if let Some(index) = posts.iter().position(|p| p == self) {
+                Some(posts[index-1].clone())
+            } else {
+                None
+            }
+        } else {
+            None
+        }
+    }
+
+    fn next_post(&self, posts: &Vec<Page>) -> Option<Page> {
+        if self != posts.last().unwrap() {
+            if let Some(index) = posts.iter().position(|p| p == self) {
+                Some(posts[index+1].clone())
+            } else {
+                None
+            }
+        } else {
+            None
+        }
+    }  
 }
 
 impl PartialEq for Page {

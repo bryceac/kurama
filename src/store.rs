@@ -126,7 +126,7 @@ impl Store {
                 _ => {}
             }
             
-            match page.render(config, templates, &feed, &self.site_path) {
+            match page.render(config, templates, &feed, &self.site_path, &self.posts()) {
                 Ok(html) => {
                     let output_file = format!("{}.html", page.metadata.slug);
     
@@ -147,7 +147,7 @@ impl Store {
 
         for (index, post) in self.posts().iter().enumerate() {
             println!("Attempting to create post {} of {}", index+1, self.posts().len());
-            match post.render(config, templates, &feed, &self.site_path) {
+            match post.render(config, templates, &feed, &self.site_path, &self.posts()) {
                 Ok(html) => {
                     let output_file = format!("{}.html", post.metadata.slug);
 
@@ -263,7 +263,7 @@ impl Store {
             }
 
             for post in paginator.page(page) {
-                feed_builder.add_item(&post_to_item(&post, config, &self.site_path));
+                feed_builder.add_item(&post_to_item(&post, config, &self.site_path, &self.posts()));
             }
 
             let file_path = output_dir.join(feed_output_path(config, &order_dir, page));
@@ -504,7 +504,7 @@ fn feed_url(config: &Configuration, order_dir: &str, page: usize) -> String {
     site_url
 }
 
-fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
+fn post_to_item(post: &Page, config: &Configuration, root: &str, posts: &Vec<Page>) -> Item {
     let permalink = permalink_for_post(post, config);
 
     let dates = Dates::builder()
@@ -516,7 +516,7 @@ fn post_to_item(post: &Page, config: &Configuration, root: &str) -> Item {
     .build().unwrap();
 
     let content = Content::builder()
-    .set_html(&post.content_html(config, root))
+    .set_html(&post.content_html(config, root, posts))
     .build().unwrap();
 
 
