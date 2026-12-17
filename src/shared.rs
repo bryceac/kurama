@@ -26,6 +26,6 @@ pub fn permalink_for_tag(tag: &Tag, config: &Configuration) -> String {
       url.push_str("/");
   }
 
-  url.push_str(&format!("tags/{}/", tag.slug()));
+  url.push_str(&format!("tags/{}", tag.slug()));
   url
 }
