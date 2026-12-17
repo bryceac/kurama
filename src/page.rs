@@ -1,7 +1,7 @@
 use regex::Regex;
 use serde::{ Deserialize, Serialize };
 use std::{collections::HashMap, fs::File, io::{ self, Read, SeekFrom::Current }, path::Path, sync::LazyLock, thread::current };
-use crate::{ Configuration, Metadata, shared::permalink_for_post };
+use crate::{ Configuration, Metadata, shared::{permalink_for_post, permalink_for_tag}, taxonomy::Tag };
 use yaml_front_matter::YamlFrontMatter;
 use pulldown_cmark::{ html, Parser};
 use tera::{ Context, Tera };
@@ -36,6 +36,8 @@ impl Page {
         if let Ok(legend) = legend(Path::new(site).join("interwiki.conf").as_path().to_str().unwrap()) {
             content = interwiki::parse(&content, &legend);
         }
+
+        content = replace_post_shorthand(&content, config, posts);
 
         let parser = Parser::new(&content);
 
@@ -134,14 +136,6 @@ fn post_from_slug(slug: &str, posts: &Vec<Page>) -> Option<Page> {
     posts.iter().find(|p| p.metadata.slug == slug).cloned()
 }
 
-fn post_link(slug: &str, config: &Configuration, posts: &Vec<Page>) -> String {
-    if let Some(post) = post_from_slug(slug, posts) {
-        permalink_for_post(&post, config)
-    } else {
-        String::default()
-    }
-}
-
 fn parse_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> String {
     let contents = s.split(":")
     .map(|value| value.to_owned())
@@ -181,4 +175,27 @@ fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) ->
     }
 
     output
+}
+
+fn parse_tag_shorthand(s: &str, config: &Configuration) -> String {
+    let contents = s.split(":")
+    .map(|value| value.to_owned())
+    .collect::<Vec<String>>();
+
+    if contents[0] != "tag" {
+        return String::default();
+    }
+
+    let tag = Tag::from(s);
+
+    let details = contents.last().unwrap()
+    .split("|")
+    .map(|s| s.trim().to_owned())
+    .collect::<Vec<String>>();
+
+    format!("<a href=\"{}\">{}</a>", permalink_for_tag(&tag, config), if details.len() > 1 {
+        details[1].clone()
+    } else {
+        tag.name
+    })
 }
