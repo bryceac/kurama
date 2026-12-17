@@ -170,9 +170,9 @@ fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) ->
     let mut output = String::default();
 
     for m in regex().captures_iter(s) {
-        output = match(output.clone(), parse_post_shorthand(&m[1], config, posts)) {
-            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[1], &link),
-            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[1], &link),
+        output = match(output.clone(), parse_post_shorthand(&m[0], config, posts)) {
+            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
+            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
             (current, link) if !current.is_empty() && link.is_empty() => current,
             _ => s.to_owned()
         }
@@ -185,7 +185,7 @@ fn parse_tag_shorthand(s: &str, config: &Configuration) -> String {
     if !s.starts_with("tag") {
         return String::default();
     }
-    
+
     let contents = s.split(":")
     .map(|value| value.to_owned())
     .collect::<Vec<String>>();
@@ -208,9 +208,9 @@ fn replace_tag_shorthand(s: &str, config: &Configuration) -> String {
     let mut output = String::default();
 
     for m in regex().captures_iter(s) {
-        output = match(output.clone(), parse_tag_shorthand(s, config)) {
-            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[1], &link),
-            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[1], &link),
+        output = match(output.clone(), parse_tag_shorthand(&m[1], config)) {
+            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
+            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
             (current, link) if !current.is_empty() && link.is_empty() => current,
             _ => s.to_owned()
         }
