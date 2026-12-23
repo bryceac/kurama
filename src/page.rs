@@ -37,8 +37,10 @@ impl Page {
             content = interwiki::parse(&content, &legend);
         }
 
-        content = replace_post_shorthand(&content, config, posts);
-        content = replace_tag_shorthand(&content, config);
+        if regex().is_match(&content) {
+            content = replace_post_shorthand(&content, config, posts);
+            content = replace_tag_shorthand(&content, config);
+        }
 
         let parser = Parser::new(&content);
 
