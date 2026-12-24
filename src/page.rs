@@ -37,10 +37,8 @@ impl Page {
             content = interwiki::parse(&content, &legend);
         }
 
-        if regex().is_match(&content) {
-            content = replace_post_shorthand(&content, config, posts);
-            content = replace_tag_shorthand(&content, config);
-        }
+        content = replace_post_shorthand(&content, config, posts);
+        content = replace_tag_shorthand(&content, config);
 
         let parser = Parser::new(&content);
 
@@ -171,13 +169,17 @@ fn regex() -> LazyLock<Regex> {
 fn replace_post_shorthand(s: &str, config: &Configuration, posts: &Vec<Page>) -> String {
     let mut output = String::default();
 
-    for m in regex().captures_iter(s) {
-        output = match(output.clone(), parse_post_shorthand(&m[1], config, posts)) {
-            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
-            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
-            (current, link) if !current.is_empty() && link.is_empty() => current,
-            _ => s.to_owned()
+    if regex().is_match(s) {
+        for m in regex().captures_iter(s) {
+            output = match(output.clone(), parse_post_shorthand(&m[1], config, posts)) {
+                (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
+                (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
+                (current, link) if !current.is_empty() && link.is_empty() => current,
+                _ => s.to_owned()
+            }
         }
+    } else {
+        output = s.to_owned();
     }
 
     output
@@ -209,14 +211,20 @@ fn parse_tag_shorthand(s: &str, config: &Configuration) -> String {
 fn replace_tag_shorthand(s: &str, config: &Configuration) -> String {
     let mut output = String::default();
 
-    for m in regex().captures_iter(s) {
-        output = match(output.clone(), parse_tag_shorthand(&m[1], config)) {
-            (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
-            (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
-            (current, link) if !current.is_empty() && link.is_empty() => current,
-            _ => s.to_owned()
+    if regex().is_match(s) {
+        for m in regex().captures_iter(s) {
+            output = match(output.clone(), parse_tag_shorthand(&m[1], config)) {
+                (current, link) if current.is_empty() && !link.is_empty() => s.replace(&m[0], &link),
+                (current, link) if !current.is_empty() && !link.is_empty() => current.replace(&m[0], &link),
+                (current, link) if !current.is_empty() && link.is_empty() => current,
+                _ => s.to_owned()
+            }
         }
+    } else {
+        output = s.to_owned()
     }
+
+    
 
     output
 }
